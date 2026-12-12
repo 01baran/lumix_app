@@ -18,6 +18,13 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install git+https://github.com/kivy/buildozer.git cython==0.29.37 setuptools
+      - name: Birinci deneme (SDK iner, hata verebilir)
+        run: buildozer -v android debug || true
+      - name: Kararli build-tools kur
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;36.0.0" || true
+          ls $SDK/build-tools
       - name: APK derle
         run: buildozer -v android debug
       - name: APK yukle
